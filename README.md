@@ -12,6 +12,7 @@ Section- 1K
 - Conditions
 - Exceptions
 - File Handling
+- Matplotlib (for graph) 
 
 ## Rules 
 1. Opening balance starts at 10000. 
