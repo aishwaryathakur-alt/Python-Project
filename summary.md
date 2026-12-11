@@ -45,4 +45,5 @@ I faced problem as too many rules are there confusion also came. So, carefully I
   Line 2: Valid | Balance: 60000
   Line 3: Valid | Balance: 0
   Valid: 2 | Invalid: 1 | Final balance: 0
+
 As we can see I have added a graph of valid and invalid transactions with the help of matplotlib 
