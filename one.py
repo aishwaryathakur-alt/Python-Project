@@ -1,3 +1,6 @@
+import matplotlib.pyplot as plt
+
+
 def validate_transaction(t_type, amount_str, balance):
     # 1. Check transaction type
     if t_type != "Deposit" and t_type != "Withdraw":
@@ -28,6 +31,7 @@ def main():
     balance = 10000  # Opening balance
     valid_count = 0
     invalid_count = 0
+    balance_history = [balance]
 
     try:
         # File handling
@@ -57,7 +61,8 @@ def main():
 
                 print(f"Line {line_no}: Valid | Balance: {balance}")
                 valid_count = valid_count + 1
-                outfile.write(line + "\n")  # Write valid transaction directly to file
+                outfile.write(line + "\n")
+                balance_history.append(balance)
             else:
                 # Print real reason based on error
                 if err_type == "type":
@@ -80,6 +85,21 @@ def main():
 
         # Print final summary
         print(f"Valid: {valid_count} | Invalid: {invalid_count} | Final balance: {balance}")
+
+        # Plot graph using Matplotlib
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+
+        ax1.bar(["Valid", "Invalid"], [valid_count, invalid_count], color=["green", "red"])
+        ax1.set_title("Valid vs Invalid Transactions")
+        ax1.set_ylabel("Count")
+
+        ax2.plot(range(len(balance_history)), balance_history, color="blue", marker="o", markersize=2)
+        ax2.set_title("Balance Over Transactions")
+        ax2.set_xlabel("Step")
+        ax2.set_ylabel("Balance")
+
+        plt.tight_layout()
+        plt.show()
 
     except FileNotFoundError:
         print("Error: transactions.txt file not found.")
