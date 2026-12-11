@@ -3,6 +3,7 @@
 Bank Transaction Validator - reads the transaction from the text file, validates against banking rules, updates the balance and gives output.
 
 I faced problem as too many rules are there confusion also came. So, carefully have to see rules write the code according to it. Sometimes error came in between, but I tried again to remove that error.
+I used matplotlib here for showing valid and invalid transactions in the form of graph.. 
 
 ## Test Case Execution Summary
 (Opening Balance = 10000)
